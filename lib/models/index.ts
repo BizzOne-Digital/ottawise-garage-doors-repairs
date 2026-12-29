@@ -129,6 +129,9 @@ const requestFields = {
   message: { type: String, maxlength: 3000 },
   status: { type: String, enum: STATUSES, default: "New" },
   adminNotes: { type: String, maxlength: 2000, default: "" },
+  // Results of the two emails sent after saving. Unset on records created before emails were added.
+  emailStatus: { type: String, enum: ["sent", "failed", "not-configured"] },
+  confirmationStatus: { type: String, enum: ["sent", "failed", "not-configured", "skipped"] },
 };
 
 const ContactEnquirySchema = new Schema(
@@ -178,7 +181,6 @@ const DoorQuoteSchema = new Schema(
     summary: {
       style: String, colour: String, size: String, quantity: String, windows: String, glass: String, frame: String,
     },
-    emailStatus: { type: String, enum: ["sent", "failed", "not-configured"], default: "not-configured" },
   },
   { timestamps: true }
 );

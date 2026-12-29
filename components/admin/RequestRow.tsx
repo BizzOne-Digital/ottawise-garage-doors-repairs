@@ -12,7 +12,7 @@ import { STATUS_STYLES } from "./ui";
 export type ReqItem = {
   id: string; name: string; email: string; phone: string; service: string; area: string; message: string;
   status: string; adminNotes: string; createdAt: string; preferredDate?: string; timeWindow?: string;
-  doorSize?: string; emailStatus?: string; summary?: { style: string; colour: string; windows: string; glass: string; size?: string; quantity?: string; frame?: string }; config?: DoorConfig;
+  doorSize?: string; emailStatus?: string; confirmationStatus?: string; summary?: { style: string; colour: string; windows: string; glass: string; size?: string; quantity?: string; frame?: string }; config?: DoorConfig;
 };
 
 const fmtDateTime = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
@@ -94,6 +94,11 @@ export default function RequestRow({ item, kind }: { item: ReqItem; kind: "enqui
             {item.emailStatus && (
               <p className={`text-xs font-semibold ${item.emailStatus === "sent" ? "text-green-800" : item.emailStatus === "failed" ? "text-red-700" : "text-body"}`}>
                 Email notification: {item.emailStatus === "sent" ? "sent" : item.emailStatus === "failed" ? "failed to send (check SMTP settings)" : "not configured"}
+              </p>
+            )}
+            {item.confirmationStatus && (
+              <p className={`text-xs font-semibold ${item.confirmationStatus === "sent" ? "text-green-800" : item.confirmationStatus === "failed" ? "text-red-700" : "text-body"}`}>
+                Customer confirmation: {item.confirmationStatus === "sent" ? "sent" : item.confirmationStatus === "failed" ? "failed to send" : item.confirmationStatus === "skipped" ? "skipped (too many requests from this address)" : "not configured"}
               </p>
             )}
             {item.message && <p className="whitespace-pre-wrap rounded-md bg-sand p-3 text-navy">{item.message}</p>}

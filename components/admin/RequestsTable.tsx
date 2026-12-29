@@ -40,7 +40,7 @@ export default async function RequestsTable({ model, kind, basePath, title, sp }
       id: String(d._id), name: d.name, email: d.email, phone: d.phone, service: d.service || "", area: d.area || "",
       message: d.message || "", status: d.status, adminNotes: d.adminNotes || "", createdAt: new Date(d.createdAt).toISOString(),
       preferredDate: d.preferredDate, timeWindow: d.timeWindow,
-      doorSize: d.doorSize, emailStatus: d.emailStatus, summary: d.summary, config: d.config ? toConfig(d.config) : undefined,
+      doorSize: d.doorSize, emailStatus: d.emailStatus, confirmationStatus: d.confirmationStatus, summary: d.summary, config: d.config ? toConfig(d.config) : undefined,
     }));
   } catch (e) {
     console.error(`[admin:${kind}]`, (e as Error).message);
